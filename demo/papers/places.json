@@ -1,0 +1,302 @@
+{
+ "1": {
+  "sizes": [
+   [
+    595,
+    842
+   ],
+   [
+    595,
+    842
+   ]
+  ],
+  "quotes": {
+   "Plants that were read to grew 11% taller than silent controls, a small but consistent difference.": {
+    "page": 1,
+    "section": "Abstract",
+    "rects": [
+     {
+      "page": 1,
+      "rect": [
+       386.8,
+       184.3,
+       498.1,
+       199.7
+      ]
+     },
+     {
+      "page": 1,
+      "rect": [
+       82.5,
+       199.2,
+       408.2,
+       214.6
+      ]
+     }
+    ]
+   },
+   "After eight weeks the plants in the speech room were on average 11% taller than those in the silent rooms": {
+    "page": 1,
+    "section": "3. Results",
+    "rects": [
+     {
+      "page": 1,
+      "rect": [
+       82.5,
+       536.0,
+       498.9,
+       551.4
+      ]
+     },
+     {
+      "page": 1,
+      "rect": [
+       82.5,
+       550.9,
+       157.1,
+       566.3
+      ]
+     }
+    ]
+   },
+   "We assigned 240 basil plants at random to three rooms with identical light and automatic watering.": {
+    "page": 1,
+    "section": "2. Methods",
+    "rects": [
+     {
+      "page": 1,
+      "rect": [
+       82.5,
+       391.6,
+       499.9,
+       407.0
+      ]
+     },
+     {
+      "page": 1,
+      "rect": [
+       82.5,
+       406.5,
+       126.4,
+       421.9
+      ]
+     }
+    ]
+   },
+   "We cannot tell whether the plants responded to speech itself or simply to sound at that volume, because we did not include a room with noise.": {
+    "page": 1,
+    "section": "4. Limitations",
+    "rects": [
+     {
+      "page": 1,
+      "rect": [
+       332.8,
+       745.4,
+       490.3,
+       760.9
+      ]
+     },
+     {
+      "page": 1,
+      "rect": [
+       82.5,
+       760.3,
+       504.3,
+       775.8
+      ]
+     },
+     {
+      "page": 2,
+      "rect": [
+       82.5,
+       56.0,
+       161.1,
+       71.4
+      ]
+     }
+    ]
+   },
+   "The number of leaves was the same in the three rooms, so taller plants did not mean a larger harvest.": {
+    "page": 1,
+    "section": "3. Results",
+    "rects": [
+     {
+      "page": 1,
+      "rect": [
+       82.5,
+       667.7,
+       484.1,
+       683.1
+      ]
+     },
+     {
+      "page": 1,
+      "rect": [
+       82.5,
+       682.6,
+       149.7,
+       698.0
+      ]
+     }
+    ]
+   },
+   "We tested a single variety of basil in one greenhouse.": {
+    "page": 1,
+    "section": "4. Limitations",
+    "rects": [
+     {
+      "page": 1,
+      "rect": [
+       82.5,
+       745.4,
+       329.7,
+       760.9
+      ]
+     }
+    ]
+   },
+   "Height was measured every Monday by two people who did not know which room each plant came from.": {
+    "page": 1,
+    "section": "2. Methods",
+    "rects": [
+     {
+      "page": 1,
+      "rect": [
+       364.7,
+       458.2,
+       493.0,
+       473.6
+      ]
+     },
+     {
+      "page": 1,
+      "rect": [
+       82.5,
+       473.1,
+       442.7,
+       488.5
+      ]
+     }
+    ]
+   },
+   "Ten minutes of speech a day made basil slightly taller and no more productive.": {
+    "page": 2,
+    "section": "5. Conclusion",
+    "rects": [
+     {
+      "page": 2,
+      "rect": [
+       82.5,
+       118.9,
+       450.1,
+       134.3
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "2": {
+  "sizes": [
+   [
+    595,
+    842
+   ]
+  ],
+  "quotes": {
+   "Seedlings in the noise group gained 9.8 cm and those in the speech group gained 9.6 cm, a difference well within measurement error.": {
+    "page": 1,
+    "section": "3. Results",
+    "rects": [
+     {
+      "page": 1,
+      "rect": [
+       82.5,
+       432.5,
+       504.7,
+       447.9
+      ]
+     },
+     {
+      "page": 1,
+      "rect": [
+       82.5,
+       447.4,
+       279.2,
+       462.8
+      ]
+     }
+    ]
+   },
+   "Three trays of 60 seedlings each received speech, white noise or silence for fifteen minutes a day during five weeks.": {
+    "page": 1,
+    "section": "2. Methods",
+    "rects": [
+     {
+      "page": 1,
+      "rect": [
+       82.5,
+       339.8,
+       504.3,
+       355.3
+      ]
+     },
+     {
+      "page": 1,
+      "rect": [
+       82.5,
+       354.7,
+       196.0,
+       370.2
+      ]
+     }
+    ]
+   },
+   "The plants seem to respond to vibration, not to conversation.": {
+    "page": 1,
+    "section": "4. Discussion",
+    "rects": [
+     {
+      "page": 1,
+      "rect": [
+       82.5,
+       547.1,
+       366.2,
+       562.5
+      ]
+     }
+    ]
+   },
+   "We found no sign that the content of the speech mattered.": {
+    "page": 1,
+    "section": "3. Results",
+    "rects": [
+     {
+      "page": 1,
+      "rect": [
+       82.5,
+       484.2,
+       353.1,
+       499.7
+      ]
+     }
+    ]
+   },
+   "Five weeks is a short time, and seedlings are not adult plants.": {
+    "page": 1,
+    "section": "5. Limitations",
+    "rects": [
+     {
+      "page": 1,
+      "rect": [
+       82.5,
+       610.0,
+       368.1,
+       625.4
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

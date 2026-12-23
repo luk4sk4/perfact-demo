@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>PERFACT: un editor que busca las fuentes de lo que escribes</title>
+  <meta name="description" content="Corrige y reescribe en español e inglés, y busca papers y datos oficiales a favor y en contra de cada frase. Código abierto, en tu ordenador.">
+  <meta property="og:title" content="PERFACT: un editor que busca las fuentes de lo que escribes">
+  <meta property="og:description" content="Papers y datos a favor y en contra de cada frase, con su cita literal. Se prueba en el navegador y se instala con una línea.">
+  <meta property="og:image" content="https://luk4sk4.github.io/perfact-demo/img/portada.png">
+  <meta name="theme-color" content="#e6e9e8">
+  <link rel="icon" href="favicon.svg">
+  <link rel="preload" href="fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main>
+    <section class="cabecera">
+      <!-- logo -->
+      <div>
+        <h1>Tú escribes el artículo y PERFACT le busca las fuentes</h1>
+        <p class="entrada">Un editor en español e inglés que corrige, reescribe y encuentra papers y datos oficiales a favor y en contra de cada frase. Funciona en tu ordenador, con tu cuenta de Claude.</p>
+        <p class="acciones"><a class="boton" href="app/">Probar la demo</a> <a href="#instalar">Instalarlo</a></p>
+      </div>
+    </section>
+
+    <section class="galerada" aria-label="Un párrafo corregido por PERFACT">
+      <p class="texto">En un invernadero, <span class="m discutida" data-nota="1">la albahaca creció más cuando alguien le leía en voz alta</span> cada mañana. La voz no tiene nada especial: <span class="m apoyada" data-nota="2">el ruido blanco consigue lo mismo</span>. Hay quien dice que <span class="m contra" data-nota="3">el secreto está en el aliento, que las alimenta</span>. Otros <del>preveen</del><ins>prevén</ins> efectos que en un salón nadie notaría.</p>
+      <ol class="notas">
+        <li id="nota-1"><strong>Discutida.</strong> Un ensayo mide un 11&nbsp;% más de altura; una réplica con 300 helechos, nada.</li>
+        <li id="nota-2"><strong>Con apoyo.</strong> <q lang="en">Seedlings in the noise group gained 9.8 cm and those in the speech group gained 9.6 cm</q>.</li>
+        <li id="nota-3"><strong>En contra.</strong> El dióxido de carbono se va en 90 segundos.</li>
+      </ol>
+      <p class="aviso">Los papers de esta página y de la demo son inventados. Los que encuentra PERFACT instalado salen de OpenAlex, arXiv, Crossref y Semantic Scholar.</p>
+    </section>
+
+    <section class="app" aria-labelledby="demo">
+      <h2 id="demo">Pruébalo aquí mismo</h2>
+      <p>Abre <em>Fuentes</em> y pulsa <em>Buscar fuentes</em>, o borra el texto y escribe el tuyo: las reglas de estilo son las de verdad.</p>
+      <iframe title="PERFACT en funcionamiento, con datos inventados" src="app/" loading="lazy"></iframe>
+      <a class="captura" href="app/"><img src="img/movil.webp" alt="PERFACT en el móvil, con las fuentes de un texto" width="390" height="780" loading="lazy"></a>
+      <p><a href="app/">Abrir la demo a pantalla completa</a></p>
+    </section>
+
+    <section class="instalar" aria-labelledby="instalar">
+      <h2 id="instalar">Instalarlo</h2>
+      <p>Una línea en la terminal. Descarga PERFACT en tu carpeta de usuario con lo que le falte y lo abre. No pide permisos de administrador.</p>
+      <h3>Windows, en PowerShell</h3>
+      <div class="orden"><code id="win">irm https://raw.githubusercontent.com/luk4sk4/perfact-demo/main/install.ps1 | iex</code><button type="button" data-copia="win">Copiar</button></div>
+      <h3>macOS y Linux</h3>
+      <div class="orden"><code id="nix">curl -fsSL https://raw.githubusercontent.com/luk4sk4/perfact-demo/main/install.sh | bash</code><button type="button" data-copia="nix">Copiar</button></div>
+      <p>Para la IA hace falta una suscripción a Claude con Claude Code: ejecuta <code>claude auth login</code> una vez. No hay clave de API ni factura aparte. Sin ella funcionan el corrector, los sinónimos y tu biblioteca de papers.</p>
+      <p>Antes de ejecutar un script de internet, léelo: <a href="https://github.com/luk4sk4/perfact-demo/blob/main/install.ps1">install.ps1</a>, <a href="https://github.com/luk4sk4/perfact-demo/blob/main/install.sh">install.sh</a>.</p>
+    </section>
+
+    <section class="piezas" aria-labelledby="piezas">
+      <h2 id="piezas">Qué cambia en la demo</h2>
+      <table>
+        <thead><tr><th scope="col">Pieza</th><th scope="col">Instalado</th><th scope="col">Aquí</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Interfaz</th><td>La misma</td><td>La misma</td></tr>
+          <tr><th scope="row">Reglas de estilo</th><td>Propias y LanguageTool</td><td>Solo las propias y unas pocas faltas</td></tr>
+          <tr><th scope="row">Papers y datos</th><td>Los que existen</td><td>Ocho papers inventados y una encuesta inventada</td></tr>
+          <tr><th scope="row">Respuestas</th><td>Claude, con tu cuenta</td><td>Preparadas de antemano</td></tr>
+          <tr><th scope="row">Lo que escribes</th><td>En tu ordenador</td><td>En este navegador</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://github.com/luk4sk4/perfact-demo">Ver el código en GitHub</a>. Licencia AGPL.</p>
+    </section>
+  </main>
+  <script src="portada.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+name: Pruebas y demo
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: curl -LsSf https://astral.sh/uv/install.sh | sh
+      - run: uv sync --frozen --project research
+      - run: uv run --project research pytest -q research/tests
+      - run: uv run --project research ruff check research/src research/tests demo/papers
+
+  # El instalador de una línea, en una máquina sin nada de PERFACT y con el código de este commit.
+  instalar:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PERFACT_NO_START: '1'
+      PERFACT_DIR: ${{ github.workspace }}/instalado
+      PERFACT_ZIP: https://github.com/${{ github.repository }}/archive/${{ github.sha }}.zip
+      PERFACT_TGZ: https://github.com/${{ github.repository }}/archive/${{ github.sha }}.tar.gz
+      RAW: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}
+    steps:
+      - if: runner.os == 'Windows'
+        shell: powershell
+        run: irm "$env:RAW/install.ps1" | iex
+      - if: runner.os != 'Windows'
+        run: curl -fsSL "$RAW/install.sh" | bash
+      - name: Arranca y contesta
+        shell: bash
+        run: |
+          cd instalado
+          export PATH="$PWD/.tools/node/bin:$PWD/.tools/node:$PATH:$HOME/.local/bin"
+          UV_NO_DEV=1 npm start > ../perfact.log 2>&1 &
+          for _ in $(seq 90); do
+            curl -fs http://127.0.0.1:8787/api/status > /dev/null && curl -fs http://127.0.0.1:8787/ | grep -q PERFACT && exit 0
+            sleep 2
+          done
+          cat ../perfact.log; exit 1
+
+  build:
+    runs-on: ubuntu-latest
+    env:
+      BASE: /${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run test:e2e
+      - run: npm run demo
+      - run: npm run test:demo
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: demo/dist
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

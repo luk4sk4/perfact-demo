@@ -1,0 +1,25 @@
+# Datos del usuario: base de datos, PDFs, modelos descargados
+research/data/
+data/
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# Node / web
+node_modules/
+dist/
+test-results/
+playwright-report/
+eval/last-run.json
+.languagetool/
+.thesaurus/
+# Secretos y local
+.env
+.env.*
+!.env.example
+*.log
+.claude/
+.tools/
+demo/dist/

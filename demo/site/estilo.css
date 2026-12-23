@@ -1,0 +1,72 @@
+/* La portada usa «Galerada», el sistema de la aplicación (web/src/index.css): pliego sobre mesa gris y lápiz azul. */
+@font-face { font-family: Besley; src: url(fonts/besley-latin-wght-normal.woff2) format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Besley; src: url(fonts/besley-latin-wght-italic.woff2) format('woff2'); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Libre Franklin'; src: url(fonts/libre-franklin-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --paper: #e6e9e8; --sheet: #fafbfa; --rule: #d5d9d8; --rule-strong: #a9b0b1;
+  --ink: #1a1c20; --ink-2: #454a50; --pencil: #1238d6; --marker: #b9c6fb; --marker-soft: #e0e6fd;
+  --talk: 'Libre Franklin', system-ui, sans-serif; --read: Besley, Georgia, serif;
+  --margin: clamp(1.25rem, 5vw, 5rem);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.02rem/1.6 var(--talk); }
+::selection { background: var(--marker); }
+:focus-visible { outline: 2px solid var(--pencil); outline-offset: 3px; }
+main { max-width: 78rem; margin: 0 auto; background: var(--sheet); border-inline: 1px solid var(--rule-strong); min-height: 100dvh; }
+section { padding: clamp(2.5rem, 6vw, 4.5rem) var(--margin); }
+section + section { border-top: 1px solid var(--rule); }
+p { max-width: 66ch; margin: 0 0 1rem; }
+a { color: var(--pencil); text-underline-offset: 3px; }
+h1, h2 { font-family: var(--read); font-weight: 560; letter-spacing: -.015em; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.2; margin-bottom: .75rem; }
+h3 { font-size: 1rem; margin: 1.75rem 0 .5rem; }
+code { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: .92em; }
+
+.cabecera { display: grid; gap: 2rem 4rem; align-items: center; }
+.logo { width: min(100%, 22rem); height: auto; }
+h1 { font-size: clamp(1.9rem, 4.3vw, 3.1rem); line-height: 1.1; }
+.entrada { font-size: 1.12rem; color: var(--ink-2); margin: 1.1rem 0 1.5rem; }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin: 0; }
+.boton { background: var(--pencil); color: var(--sheet); padding: .7rem 1.2rem; border-radius: 3px; font-weight: 600; text-decoration: none; }
+.boton:hover { background: #0d2bab; }
+@media (min-width: 60rem) { .cabecera { grid-template-columns: 23rem 1fr; } }
+
+/* La galerada: el párrafo grande, corregido a lápiz, y sus notas al margen. */
+.galerada { display: grid; gap: 1.75rem 3.5rem; }
+.texto { font: 430 clamp(1.35rem, 2.9vw, 2.05rem)/1.75 var(--read); max-width: none; margin: 0; }
+.m { background: linear-gradient(var(--marker-soft), var(--marker-soft)) 0 0 / 0% 100% no-repeat; text-decoration: underline var(--pencil) 3px; text-underline-offset: .22em; transition: background-size .35s cubic-bezier(.16, 1, .3, 1); }
+.m.vista { background-size: 100% 100%; }
+.discutida { text-decoration-style: wavy; text-decoration-thickness: 2px; }
+.contra { text-decoration-style: double; }
+del { text-decoration: line-through var(--pencil) 3px; }
+ins { color: var(--pencil); font-style: italic; text-decoration: none; margin-left: .3em; }
+.notas { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; align-content: start; font-size: .95rem; line-height: 1.5; }
+.notas li { border-top: 1px solid var(--rule-strong); padding: .6rem .5rem .2rem 0; color: var(--ink-2); transition: background-color .2s; }
+.notas li.vista { background: var(--marker-soft); }
+.notas strong { color: var(--pencil); }
+.notas q { font-family: var(--read); }
+.aviso { font-size: .9rem; color: var(--ink-2); margin: 0; }
+@media (min-width: 60rem) { .galerada { grid-template-columns: minmax(0, 1fr) 17rem; } .aviso { grid-column: 1 / -1; } }
+
+.app iframe { display: none; }
+.captura { display: block; max-width: 24rem; margin: 1.5rem auto; }
+.captura img { display: block; width: 100%; height: auto; border: 1px solid var(--rule-strong); }
+@media (min-width: 64rem) {
+  .app iframe { display: block; width: calc(100% + 2 * var(--margin) - 3rem); margin: 1.5rem calc(1.5rem - var(--margin)); height: min(50rem, 88dvh); border: 1px solid var(--rule-strong); }
+  .captura { display: none; }
+}
+
+.orden { display: flex; border: 1px solid var(--rule-strong); border-radius: 3px; max-width: 54rem; background: var(--paper); }
+.orden code { flex: 1; min-width: 0; padding: .8rem 1rem; overflow-wrap: anywhere; }
+.orden button { flex: none; min-width: 6.5rem; border: 0; border-left: 1px solid var(--rule-strong); background: var(--sheet); color: var(--pencil); font: 600 .95rem var(--talk); cursor: pointer; }
+.orden button:hover { background: var(--marker-soft); }
+@media (max-width: 40rem) { .orden { flex-direction: column; } .orden button { border: 0; border-top: 1px solid var(--rule-strong); min-height: 2.75rem; } }
+.orden + p { margin-top: 1.75rem; }
+
+table { border-collapse: collapse; width: 100%; max-width: 54rem; margin: 1.25rem 0 1.5rem; }
+th, td { text-align: left; vertical-align: top; padding: .65rem 1rem .65rem 0; border-top: 1px solid var(--rule); }
+thead th { border: 0; font-size: .9rem; color: var(--ink-2); }
+tbody th { font-weight: 600; }

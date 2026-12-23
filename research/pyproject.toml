@@ -1,0 +1,46 @@
+[project]
+name = "perfact"
+version = "0.1.0"
+description = "Asistente de investigación local: búsqueda, respuestas con cita comprobada, tablas, chat con PDF, consenso y grafo."
+authors = [{ name = "luk4sk4" }]
+license = "AGPL-3.0-or-later"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.1",
+    "fastembed>=0.10.0",
+    "httpx>=0.29.0",
+    "numpy>=2.5.5",
+    "pymupdf>=2.2",
+    "python-docx>=1.1",
+    "python-multipart>=0.0.36",
+    "requests>=2.32",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[project.scripts]
+perfact = "perfact:main"
+perfact-papers = "perfact.fetch_papers:main"
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B008"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

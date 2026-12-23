@@ -1,0 +1,612 @@
+/* PERFACT · sistema de diseño «Galerada»
+ *
+ * Idea: el texto es una prueba de imprenta y la evidencia son las notas que el corrector deja
+ * al margen con lápiz azul. El logotipo es «perfect» corregido: perfact.
+ *
+ * - Un solo acento: el lápiz azul (--pencil). Es lo que el corrector hace o señala: el botón
+ *   principal, las marcas ✓ ~ ✗, el subrayado de lo comprobado y el hilo que une una frase
+ *   con su nota. La postura la dicen siempre la forma de la marca y la palabra, no el color.
+ * - Dos familias: Libre Franklin «habla» (interfaz, cifras, botones) y Besley «lee»
+ *   (títulos, el texto que se escribe, respuestas, citas, abstracts).
+ * - Una mesa gris (--paper) y el pliego encima (--sheet), sin blanco ni negro puros. Filetes
+ *   de 1 px antes que sombras. Radios de 3 px. Movimiento: 150-260 ms.
+ */
+@import 'tailwindcss';
+@import '@fontsource-variable/libre-franklin/wght.css';
+@import '@fontsource-variable/besley/wght.css';
+@import '@fontsource-variable/besley/wght-italic.css';
+@import 'katex/dist/katex.min.css';
+
+:root {
+  --paper: #e6e9e8;
+  --sheet: #fafbfa;
+  --wash: #eef0f0;
+  --rule: #d5d9d8;
+  --rule-strong: #a9b0b1;
+  --ink: #1a1c20;
+  --ink-2: #454a50;
+  --ink-3: #5a6066;
+  --pencil: #1238d6;
+  --pencil-ink: #fafbfa;
+  --marker: #b9c6fb;
+  --marker-soft: #e0e6fd;
+  --marker-ink: #1238d6;
+  --yes: var(--pencil);
+  --no: var(--ink);
+  --mixed: #8196ee;
+  --unclear: #a9b0b1;
+  --warn: #8a4b00;
+  --warn-wash: #fbeedb;
+  --danger: #b3261e;
+  --focus: var(--pencil);
+  --shadow: 0 1px 2px rgb(26 28 32 / 0.06), 0 8px 24px rgb(26 28 32 / 0.12);
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #121417;
+  --sheet: #1b1e22;
+  --wash: #262a2f;
+  --rule: #343940;
+  --rule-strong: #59606a;
+  --ink: #eceeee;
+  --ink-2: #c0c5c9;
+  --ink-3: #9aa1a8;
+  --pencil: #9db0ff;
+  --pencil-ink: #12141a;
+  --marker: #3a4c9c;
+  --marker-soft: #29345f;
+  --marker-ink: #9db0ff;
+  --yes: var(--pencil);
+  --no: var(--ink);
+  --mixed: #5f73cf;
+  --unclear: #59606a;
+  --warn: #f0b765;
+  --warn-wash: #3a2c17;
+  --danger: #ff8f85;
+  --focus: var(--pencil);
+  --shadow: 0 1px 2px oklch(0 0 0 / 0.3), 0 10px 30px oklch(0 0 0 / 0.45);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-wash: var(--wash);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-pencil: var(--pencil);
+  --color-marker: var(--marker);
+  --color-marker-soft: var(--marker-soft);
+  --color-marker-ink: var(--marker-ink);
+  --color-yes: var(--yes);
+  --color-no: var(--no);
+  --color-mixed: var(--mixed);
+  --color-unclear: var(--unclear);
+  --color-warn: var(--warn);
+  --color-warn-wash: var(--warn-wash);
+  --color-danger: var(--danger);
+  --font-talk: 'Libre Franklin Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-read: 'Besley Variable', Rockwell, Georgia, serif;
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-talk);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--rule-strong) transparent;
+    scrollbar-width: thin;
+  }
+  body {
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--marker);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  button, [role='button'], summary, label[for] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  a {
+    color: inherit;
+  }
+  input::placeholder, textarea::placeholder {
+    color: var(--ink-3);
+    opacity: 1;
+  }
+}
+
+@layer components {
+  /* Texto que viene de un paper o que se lee de corrido. */
+  .read {
+    font-family: var(--font-read);
+  }
+
+  /* Enlace de texto: subrayado fino que se vuelve de lápiz al pasar. */
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--rule-strong);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-color 150ms;
+  }
+  .link:hover {
+    text-decoration-color: var(--pencil);
+  }
+
+  /* Botones: uno principal a lápiz azul, uno secundario con filete, uno desnudo. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 2.35rem;
+    padding: 0 0.85rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-sm);
+    background: var(--sheet);
+    color: var(--ink);
+    font: 500 0.9rem/1 var(--font-talk);
+    white-space: nowrap;
+    transition: background-color 150ms, border-color 150ms, transform 150ms var(--ease-out-expo), opacity 150ms;
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--wash);
+    border-color: var(--ink-3);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+  }
+  .btn-primary {
+    background: var(--pencil);
+    border-color: var(--pencil);
+    color: var(--pencil-ink);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: color-mix(in oklch, var(--pencil) 88%, var(--ink));
+    border-color: transparent;
+  }
+  .btn-danger {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: var(--sheet);
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: color-mix(in oklch, var(--danger) 86%, var(--ink));
+  }
+  .btn-ghost {
+    border-color: transparent;
+    background: transparent;
+  }
+  .btn-sm {
+    min-height: 1.9rem;
+    padding: 0 0.6rem;
+    font-size: 0.84rem;
+  }
+  .btn-icon {
+    width: 2.35rem;
+    padding: 0;
+  }
+  .btn-icon.btn-sm {
+    width: 1.9rem;
+  }
+  .btn svg {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 2.35rem;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-sm);
+    background: var(--sheet);
+    color: var(--ink);
+    font: inherit;
+    transition: border-color 150ms;
+  }
+  .field:hover {
+    border-color: var(--ink-3);
+  }
+  .field:focus-visible {
+    outline-offset: 0;
+    border-color: var(--focus);
+  }
+  .label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .hint {
+    font-size: 0.84rem;
+    color: var(--ink-2);
+  }
+
+  /* Etiqueta de estado: texto con un filete; el icono o la palabra dicen el estado, no el color. */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.08rem 0.4rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-xs);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .tag svg {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+  .tag-full {
+    border-color: transparent;
+    background: var(--marker-soft);
+    color: var(--marker-ink);
+  }
+
+  /* Subrayado a lápiz: una cita comprobada, letra a letra. */
+  .mark {
+    background: var(--marker-soft);
+    color: inherit;
+    text-decoration: underline 1.5px var(--pencil);
+    text-underline-offset: 0.22em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* En las notas al margen va solo el trazo: hay muchas juntas. */
+  .mark-soft {
+    background: none;
+    text-decoration-thickness: 1px;
+  }
+
+  .rule-t {
+    border-top: 1px solid var(--rule);
+  }
+  .rule-b {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .spin {
+    animation: spin 0.9s linear infinite;
+  }
+
+  /* Superficies flotantes de Base UI (menú, popover, tooltip, diálogo). */
+  .pop {
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-md);
+    background: var(--sheet);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    transform-origin: var(--transform-origin);
+    transition: opacity 150ms, transform 150ms var(--ease-out-expo);
+  }
+  .pop[data-starting-style], .pop[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: 100%;
+    padding: 0.45rem 0.7rem;
+    border-radius: var(--radius-xs);
+    font-size: 0.9rem;
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+  }
+  .menu-item[data-highlighted], .menu-item:hover {
+    background: var(--wash);
+  }
+  .menu-item svg {
+    width: 1rem;
+    height: 1rem;
+    color: var(--ink-2);
+  }
+  .tooltip {
+    padding: 0.3rem 0.5rem;
+    border-radius: var(--radius-sm);
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.8rem;
+    max-width: 18rem;
+    transition: opacity 120ms;
+  }
+  .tooltip[data-starting-style], .tooltip[data-ending-style] {
+    opacity: 0;
+  }
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgb(18 20 23 / 0.4);
+    transition: opacity 200ms;
+  }
+  .backdrop[data-starting-style], .backdrop[data-ending-style] {
+    opacity: 0;
+  }
+  .dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: min(34rem, calc(100vw - 1.5rem));
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    translate: -50% -50%;
+    padding: 1.25rem;
+  }
+
+  /* Texto de respuesta en Markdown (chat). */
+  .prose-read {
+    font-family: var(--font-read);
+    font-size: 1.07rem;
+    line-height: 1.6;
+  }
+  .prose-read p + p {
+    margin-top: 0.6em;
+  }
+  .prose-read strong {
+    font-weight: 620;
+  }
+  .prose-read code {
+    font-family: ui-monospace, 'Cascadia Code', Menlo, monospace;
+    font-size: 0.85em;
+    padding: 0.05em 0.3em;
+    background: var(--wash);
+    border-radius: var(--radius-xs);
+  }
+  .prose-read ul, .prose-read ol {
+    padding-left: 1.2em;
+    margin: 0.4em 0;
+  }
+  .prose-read ul {
+    list-style: disc;
+  }
+  .prose-read ol {
+    list-style: decimal;
+  }
+  .prose-read .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.3em 0;
+  }
+  .katex {
+    font-size: 1.04em;
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes sweep {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hoja lateral: el sitio donde se comprueba una cita sin salir de la respuesta. */
+.sheet {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(46rem, 100vw);
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--sheet);
+  border-left: 1px solid var(--rule-strong);
+  box-shadow: var(--shadow);
+  transition: transform 260ms var(--ease-out-expo), opacity 200ms;
+}
+.sheet[data-starting-style], .sheet[data-ending-style] {
+  transform: translateX(2.5rem);
+  opacity: 0;
+}
+
+/* Nota al margen: la evidencia de una frase. */
+.note {
+  display: block;
+  width: 100%;
+  padding: 0.55rem 0.5rem 0.6rem;
+  border-top: 1px solid var(--rule-strong);
+  text-align: left;
+  transition: border-color 150ms, background-color 150ms;
+}
+.note:hover, .note:focus-visible, .note[data-lit] {
+  border-top-color: var(--pencil);
+  background: var(--wash);
+}
+.cite {
+  font: 600 0.72em/1 var(--font-talk);
+  vertical-align: super;
+  padding: 0.1em 0.28em;
+  margin-left: 0.12em;
+  border-radius: var(--radius-xs);
+  color: var(--marker-ink);
+  background: var(--marker-soft);
+  transition: background-color 150ms, color 150ms;
+}
+.cite:hover, .cite[data-lit] {
+  background: var(--pencil);
+  color: var(--pencil-ink);
+}
+
+.rise {
+  animation: rise 320ms var(--ease-out-expo) both;
+}
+
+/* Visor de PDF */
+.pdf-mark {
+  position: absolute;
+  background: rgb(157 176 255 / 0.5);
+  mix-blend-mode: multiply;
+  border-radius: 1px;
+  pointer-events: none;
+}
+.react-pdf__Page__textContent {
+  z-index: 2;
+}
+.react-pdf__Page {
+  background: transparent !important;
+}
+.react-pdf__Page__canvas {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
+}
+
+/* Alto del menú de abajo: por debajo de 1024 px, lo fijo del editor se apoya en él. */
+:root {
+  --app-nav: calc(3.5rem + 1px + env(safe-area-inset-bottom));
+  --page: var(--paper); /* el editor llama --paper a su hoja: aquí queda el fondo */
+}
+/* El editor llega a los bordes: su barra y su hoja ponen los márgenes. */
+#contenido:has(> .write) {
+  padding: 0;
+  background: none;
+}
+
+/* Concentración (editor): solo la hoja. El menú, la barra y el panel vuelven al salir. */
+.calm #contenido ~ nav,
+.calm aside,
+.calm header:not(.topbar),
+.calm .write .topbar,
+.calm .write .panel,
+.calm .write .bottombar {
+  display: none !important;
+}
+.calm #app-shell {
+  display: block;
+}
+.calm .write .layout {
+  grid-template-columns: minmax(0, 46rem);
+  justify-content: center;
+}
+.calm .write {
+  --topbar-h: 0px;
+}
+
+/* Imprimir o guardar como PDF: solo el artículo, con márgenes y tipografía de documento. */
+.print-article {
+  display: none;
+}
+@media print {
+  @page {
+    margin: 2.5cm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  body > :not(.print-article) {
+    display: none !important;
+  }
+  .print-article {
+    display: block;
+    color: #000;
+    font: 12pt/1.6 var(--font-read);
+  }
+  .print-article h1 {
+    margin: 0 0 1em;
+    font-size: 20pt;
+    line-height: 1.25;
+    font-weight: 620;
+  }
+  .print-article h2 {
+    margin: 1.4em 0 0.4em;
+    font-size: 14pt;
+    font-weight: 620;
+  }
+  .print-article h3 {
+    margin: 1.2em 0 0.3em;
+    font-size: 12pt;
+    font-weight: 620;
+  }
+  .print-article :is(h1, h2, h3) {
+    break-after: avoid;
+  }
+  .print-article p,
+  .print-article li {
+    margin: 0 0 0.7em;
+    orphans: 3;
+    widows: 3;
+  }
+  .print-article p {
+    white-space: pre-line;
+  }
+  .print-article ul {
+    list-style: disc;
+    padding-left: 1.4em;
+  }
+  .print-article ol {
+    list-style: decimal;
+    padding-left: 1.6em;
+  }
+  .print-article blockquote {
+    margin: 0 2em 0.7em;
+  }
+  .print-article a {
+    color: inherit;
+    overflow-wrap: anywhere;
+  }
+  .print-article.has-refs h2:last-of-type ~ p {
+    padding-left: 1.27cm;
+    text-indent: -1.27cm;
+  }
+}
